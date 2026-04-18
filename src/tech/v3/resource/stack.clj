@@ -102,9 +102,8 @@ This is probably a memory leak."))
 
 
 (defn release-current-resources
-  "Release all resources matching either a predicate or all resources currently tracked.
-  Returns any exceptions that happened during release but continues to attempt to
-  release anything else in the resource list."
+  "Release all resources matching either a predicate or all resources currently
+  tracked. Errors are logged, not returned."
   ([pred]
    (->> (if pred
           (ignore-resources pred)

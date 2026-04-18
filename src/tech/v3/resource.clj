@@ -90,8 +90,7 @@ reference item."
                      (instance? Closeable dispose-fn)
                      (instance? AutoCloseable dispose-fn)
                      (fn? dispose-fn))
-         (throw (ex-info "The dispose method must implement be Runnable, Closeable, or a
-clojure function."
+         (throw (ex-info "The dispose method must be Runnable, Closeable, AutoCloseable, or a Clojure function."
                          {:dispose-fn dispose-fn})))
        (track-impl item dispose-fn track-type))))
   ([item]
