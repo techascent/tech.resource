@@ -53,3 +53,14 @@
   (is (= #{:gc} (resource/normalize-track-type :auto)))
   (resource/stack-resource-context
    (is (= #{:stack} (resource/normalize-track-type :auto)))))
+
+
+(deftest debug-double-free-detects-duplicate-tracks
+  (binding [stack/*resource-debug-double-free* true]
+    (stack/with-resource-context
+      (let [item (Object.)]
+        (stack/track item (fn []))
+        (is (thrown-with-msg?
+             clojure.lang.ExceptionInfo
+             #"Duplicate track detected"
+             (stack/track item (fn []))))))))

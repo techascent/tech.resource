@@ -43,7 +43,7 @@
   itself.  Else the dispose function is tracked."
   ([item dispose-fn]
    (when (and *resource-debug-double-free*
-              (some #(identical? item %) @*resource-context*))
+              (some #(identical? item (first %)) *resource-context*))
      (throw (ex-info "Duplicate track detected; this will result in a double free"
                      {:item item})))
    (when-not *bound-resource-context?*
